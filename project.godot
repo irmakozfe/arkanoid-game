@@ -13,6 +13,7 @@ config_version=5
 config/name="arkanoid-game"
 run/main_scene="uid://bqu27e8iwq8a7"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
+config/icon="uid://dlkri5xxj3fvf"
 
 [audio]
 

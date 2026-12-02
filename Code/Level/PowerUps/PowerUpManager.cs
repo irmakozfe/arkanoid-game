@@ -28,7 +28,23 @@ public partial class PowerUpManager : Node2D
 
 		public void ActivatePowerUp(PowerUpType type)
 		{
-			
+			PowerUpEffect existingEffect = GetActiveEffect(type);
+
+			if(existingEffect != null)
+			{
+				HandleStackingRules(existingEffect, type);
+				return;
+			}
+
+			PowerUpEffect newEffect = CreatePowerUpEffect(type);
+
+			if(newEffect != null)
+			{
+				newEffect.Activate();
+				_activePowerUps.Add(newEffect);
+
+				EmitSignal(SignalName.PowerUpActivated, (int) type);
+			}
 		}
 
 		public void DeactivatePowerUp(PowerUpType type)
@@ -38,6 +54,7 @@ public partial class PowerUpManager : Node2D
 			{
 				effect.Deactivate();
 				_activePowerUps.Remove(effect);
+
 				EmitSignal(SignalName.PowerUpDeactivated, (int) type);
 			}
 			
@@ -45,13 +62,20 @@ public partial class PowerUpManager : Node2D
 
 		public void DeactivateAllPowerUps()
 		{
-		
-			
+			for(int i= _activePowerUps.Count -1 ; i >= 0; i--)
+			{
+				PowerUpEffect effect = _activePowerUps[i];
+				PowerUpType type = effect.PowerUpType;
+				effect.Deactivate();
+
+				EmitSignal(SignalName.PowerUpDeactivated, (int) type);
+			}
+			_activePowerUps.Clear();
 		}
 
 		public bool IsPowerUpActive(PowerUpType type)
 		{
-			throw new NotImplementedException();
+			return GetActiveEffect(type) != null;
 		}
 
 		public PowerUpEffect GetActiveEffect(PowerUpType type)
@@ -70,10 +94,41 @@ public partial class PowerUpManager : Node2D
 		public void SpawnPowerUp(Vector2 globalPosition, PowerUpType powerUpToSpawn)
 		{
 			PowerUp powerUp = null;
+
+			foreach(PowerUpSceneMapping mapping in _powerUpSceneMapping)
+			{
+				if(mapping.PowerUpType == powerUpToSpawn)
+				{
+					powerUp = mapping.PowerUpScene.Instantiate<PowerUp>();
+					break;
+				}
+			}
+
+			if(powerUp != null)
+			{
+				powerUp.GlobalPosition = globalPosition;
+				AddChild(powerUp);
+
+				powerUp.PowerUpCollected += OnPowerUpCollected;
+				powerUp.PowerUpExpired += OnPowerUpExpired;
+			}
 		}
 
 		private void HandleStackingRules(PowerUpEffect existingEffect,PowerUpType type)
 		{
+
+			switch (type)
+			{
+				case PowerUpType.ExpandPaddle:
+
+				case PowerUpType.ThroughBall:
+				existingEffect.TimeRemaining += existingEffect.Duration;
+				break;
+
+				default:
+				GD.Print($"Powerup {type} is already active");
+				break;
+			}
 	
 		}
 
@@ -91,11 +146,16 @@ public partial class PowerUpManager : Node2D
 
 		private void OnPowerUpCollected(PowerUp powerUp)
 		{
+			powerUp.PowerUpCollected -= OnPowerUpCollected;
+			powerUp.PowerUpExpired-= OnPowerUpExpired;
+
+			ActivatePowerUp(powerUp.PowerUpType);
 			
 		}
 		private void OnPowerUpExpired(PowerUp powerUp)
 		{
-			
+			powerUp.PowerUpCollected -= OnPowerUpCollected;
+			powerUp.PowerUpExpired-= OnPowerUpExpired;
 		}
 
 		

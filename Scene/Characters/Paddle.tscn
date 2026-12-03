@@ -11,11 +11,13 @@ shader = ExtResource("2_0sw5q")
 radius = 7.4200916
 height = 40.0
 
-[node name="Paddle" type="CharacterBody2D" unique_id=148408937]
+[node name="Paddle" type="CharacterBody2D" unique_id=148408937 node_paths=PackedStringArray("_sprite", "_collisionShape")]
 position = Vector2(0, -0.5)
 scale = Vector2(1, 0.96875)
 collision_mask = 21
 script = ExtResource("2_v2sq7")
+_sprite = NodePath("Sprite2D")
+_collisionShape = NodePath("CollisionShape2D")
 ID = "f3d25d0d-9aa0-46ce-9996-a51baaa3c79f"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=568255649]

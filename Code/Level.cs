@@ -4,7 +4,6 @@ using Garkanoid.Save;
 using GArkanoid.Common;
 using GArkanoid.Systems;
 using Godot;
-using System;
 using System.Collections.Generic;
 
 namespace GArkanoid.Entities{
@@ -18,13 +17,21 @@ public partial class Level : Node2D, ISaveable
 
 	#region Level Content
 	[Export] private PackedScene[] _levelContents;
-	[Export] private int _levelId = 1;
 	#endregion Level Content
 
 	[Export] private Paddle _paddle = null;
 	[Export] private Ball _ball = null;
 	[Export] private int _wallWidth = 0;
 
+	[Export] private Godot.Collections.Array<PowerUpType> _randomPowerUps = new()
+		{
+			PowerUpType.ExpandPaddle,
+			PowerUpType.ExtraLife,
+			PowerUpType.ThroughBall,
+		};
+
+	private int _levelId = 1;
+	private bool _isLoading = false;
 	private Dictionary<string, Block> _blocks = new Dictionary<string, Block>();
 	public Paddle Paddle { get { return _paddle; } }
 	public Ball Ball { get { return _ball; } }
@@ -77,8 +84,6 @@ public partial class Level : Node2D, ISaveable
 				GD.PushError("No effect player found from the scene!");
 			}
 
-		IList<Ball> balls = this.GetNodes<Ball>(recursive:true);
-
 		SaveSystem saveSystem = GameManager.Instance.SaveSystem;
 		if(saveSystem.LatestLoadData != null)
 			{
@@ -90,16 +95,10 @@ public partial class Level : Node2D, ISaveable
 			}
 	}
 
-		public override void _ExitTree()
-		{
-			if (Current == this) Current = null;
-		}
-
-
-	private void PrintAddedScore(int addedScore)
-		{
-			GD.Print($"Added {addedScore} score.");
-		}
+	public override void _ExitTree()
+	{
+		if (Current == this) Current = null;
+	}
 	
 	private void LoadLevelContent()
 		{
@@ -117,58 +116,64 @@ public partial class Level : Node2D, ISaveable
 
 			foreach (Block block in content.GetNodes<Block>(recursive: true))
 			{
-				//TODO: make sure all signals are disconnected before loading 
-				block.BlockDestroyed += OnBlockDestroyed;
+				if (string.IsNullOrEmpty(block.ID))
+				{
+					GD.PushError("Block doesnt have an ID assigned");
+					continue;
+				}
+				if (!_blocks.TryAdd(block.ID, block))
+				{
+					GD.PushError("Duplicated block ID!");
+					continue;
+				}
 
-				if (!string.IsNullOrEmpty(block.ID))
-				{
-					if (_blocks.ContainsKey(block.ID))
-					{
-						 GD.PushError("Duplicate block id found");
-					}
-					else
-					{
-						_blocks[block.ID] = block; 
-					}
-				}
-				else
-				{
-					GD.PushError("Block does not have an ID assigned.");
-				}
+				block.BlockDestroyed += OnBlockDestroyed;
 			}
 
 		}
 		private void OnBlockDestroyed(Block block)
 		{
-			foreach (Block b in _blocks.Values)
+			if (AllBlocksDestroyed())
 			{
-				if (!b.IsDestroyed) return;   
-			} 
-				// SpawnPowerUpFromBlock(b);
+				Callable.From(CompleteLevel).CallDeferred();   
+			} else if (! _isLoading)
+			{
+				SpawnPowerUpFromBlock(block);
+			}
+		}
 
-			Callable.From(CompleteLevel).CallDeferred();
+		private bool AllBlocksDestroyed()
+		{
+			foreach(Block block in _blocks.Values)
+			{
+				if(!block.IsDestroyed) return false;
+			}
+			return true;
 		}
 
         private void SpawnPowerUpFromBlock(Block block)
 		{
-			PowerUpType powerUpToSpawn = PowerUpType.None;
+			GD.Print($"Block destroyed. Chance: {block.PowerUpChance}, guaranteed: {block.GuaranteedPowerUp}");
+			PowerUpType powerUpToSpawn = block.GuaranteedPowerUp;
 
-			if(block.GuaranteedPowerUp != PowerUpType.None)
+		 	GD.Print($"Selected: {powerUpToSpawn}, manager: {PowerUpManager != null}");
+
+			if (powerUpToSpawn == PowerUpType.None
+				&& _randomPowerUps.Count > 0
+				&& GD.Randf() < block.PowerUpChance)
 			{
-				powerUpToSpawn = block.GuaranteedPowerUp;
-			} 
-			//TODO: keep implementing these
-			else if (block.PowerUpChange > 0 && GD.Randf() <= block.PowerUpChange)
+				powerUpToSpawn = _randomPowerUps[GD.RandRange(0, _randomPowerUps.Count - 1)];
+			}
+
+			if (powerUpToSpawn != PowerUpType.None)
 			{
-				
+				PowerUpManager?.SpawnPowerUp(block.GlobalPosition, powerUpToSpawn);
 			}
 		}
 
         private void CompleteLevel()
 		{
-			bool hasNextLevel = _levelId < _levelContents.Length;
-
-			if (hasNextLevel)
+			if (_levelId < _levelContents.Length)
 			{
 				GameManager.Instance.LoadLevel(_levelId + 1);
 			}

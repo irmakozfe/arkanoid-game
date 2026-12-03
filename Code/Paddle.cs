@@ -21,7 +21,7 @@ namespace GArkanoid.Entities
 
 		private Ball _ball;
 		private float _widthMultiplyer = 1f; 
-		private float _initialWidthScale = 1;
+		private float _initialWidthScale = 1f;
 
 		public float WidthMultiplyer
 		{
@@ -128,13 +128,9 @@ namespace GArkanoid.Entities
 
 		private void UpdateWidth()
 		{
-			// TODO: make sure the paddle fits the level
 			float xScale = _initialWidthScale * WidthMultiplyer;
-			float yScale =_sprite.Scale.Y;
-
-			_sprite.Scale = new Vector2(xScale, yScale);
-			_collisionShape.Scale = new Vector2(yScale, xScale);
+			_sprite.Scale = new Vector2(xScale, _sprite.Scale.Y);
+			_collisionShape.Scale = new Vector2(WidthMultiplyer, 1); 
 		}
-    }
-
+	}
 }

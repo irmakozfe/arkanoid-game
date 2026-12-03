@@ -16,7 +16,7 @@ public partial class Block : StaticBody2D, ISaveable
 	[Export] private PowerUpType _guaranteedPowerUp = PowerUpType.None;
 
 	public PowerUpType GuaranteedPowerUp => _guaranteedPowerUp;
-	public float PowerUpChange => _powerUpChance;
+	public float PowerUpChance => _powerUpChance;
 
 	private bool _isDestroyed = false;
 

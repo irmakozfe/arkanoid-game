@@ -1,7 +1,9 @@
 using GArkanoid.Entities;
+using Godot;
 
 namespace Garkanoid.PowerUps
 {
+    [GlobalClass]
     public partial class BallSpeedIncreasePowerUpEffect : PowerUpEffect
     {
         public override PowerUpType PowerUpType => PowerUpType.BallSpeedIncrease;

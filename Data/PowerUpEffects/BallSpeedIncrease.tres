@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BallSpeedIncreasePowerUpEffect" format=3 uid="uid://cbowbs4m7expd"]
+
+[ext_resource type="Script" uid="uid://cn6vap7yjuq1n" path="res://Code/Level/PowerUps/BallSpeedIncreasePowerUpEffect.cs" id="1_w8qe6"]
+
+[resource]
+script = ExtResource("1_w8qe6")
+Duration = 5.0
+metadata/_custom_type_script = "uid://cn6vap7yjuq1n"

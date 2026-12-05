@@ -28,6 +28,10 @@ public partial class Level : Node2D, ISaveable
 			PowerUpType.ExpandPaddle,
 			PowerUpType.ExtraLife,
 			PowerUpType.ThroughBall,
+
+			PowerUpType.BallSpeedIncrease,
+			PowerUpType.ExplodingBall,
+			PowerUpType.LoseLife
 		};
 
 	private int _levelId = 1;

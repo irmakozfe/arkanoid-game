@@ -18,7 +18,7 @@ public partial class PowerUpManager : Node2D
 			for (int i = _activePowerUps.Count -1 ; i>= 0 ; i--)
 			{
 				PowerUpEffect powerUpEffect = _activePowerUps[i];
-				if (powerUpEffect.Update((float)delta))
+				if (!powerUpEffect.Update((float)delta))
 				{
 					_activePowerUps.RemoveAt(i);
 					EmitSignal(SignalName.PowerUpDeactivated, (int)powerUpEffect.PowerUpType);

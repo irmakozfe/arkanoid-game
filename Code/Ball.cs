@@ -69,6 +69,7 @@ namespace GArkanoid.Entities
 
 		private void Move(float delta)
 		{
+			bool doCollide = true;
 			KinematicCollision2D collision = MoveAndCollide(_direction * _speed * SpeedMultiplier * delta);
 			EffectType effect = EffectType.None;
 			if(collision != null)
@@ -84,7 +85,7 @@ namespace GArkanoid.Entities
 
 						if (IsThroughBallActive)
 						{
-							// TODO: implement doCollide and set it false here!
+							doCollide =false;
 						}
 					}
 
@@ -99,8 +100,10 @@ namespace GArkanoid.Entities
 				if (effect != EffectType.None){
 				Level.Current.EffectPlayer.PlayEffect(effect, GlobalPosition);
 				}
-				_direction = _direction.Bounce(collision.GetNormal()).Normalized();
-				Velocity = _direction * _speed * SpeedMultiplier;
+				if(doCollide){
+					_direction = _direction.Bounce(collision.GetNormal()).Normalized();
+					Velocity = _direction * _speed * SpeedMultiplier;
+				}
 			}
 		}
 

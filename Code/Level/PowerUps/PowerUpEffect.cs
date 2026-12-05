@@ -25,7 +25,7 @@ namespace Garkanoid.PowerUps
         public virtual bool Update(float deltaTime)
         {
             // Update applies only to those Powerups that are timed
-            if (Duration >= 0)
+            if (Duration > 0)
             {
                 TimeRemaining -= deltaTime;
                 if(TimeRemaining <= 0)

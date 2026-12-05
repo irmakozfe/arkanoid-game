@@ -11,7 +11,7 @@ namespace Garkanoid.PowerUps
 		public override void Activate()
 		{
 			base.Activate();
-			Level.Current.Ball.IsThroughBallActive = true;
+			if (Level.Current?.Ball != null) Level.Current.Ball.IsThroughBallActive = true;
 		}
 
 		public override void Deactivate()

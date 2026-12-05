@@ -8,6 +8,7 @@
 shader = ExtResource("2_0sw5q")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ghe0m"]
+resource_local_to_scene = true
 radius = 7.4200916
 height = 40.0
 
@@ -18,7 +19,7 @@ collision_mask = 21
 script = ExtResource("2_v2sq7")
 _sprite = NodePath("Sprite2D")
 _collisionShape = NodePath("CollisionShape2D")
-ID = "f3d25d0d-9aa0-46ce-9996-a51baaa3c79f"
+ID = "0657af2e-982c-4086-943e-d7485f0a7a2f"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=568255649]
 material = SubResource("ShaderMaterial_1cjc4")

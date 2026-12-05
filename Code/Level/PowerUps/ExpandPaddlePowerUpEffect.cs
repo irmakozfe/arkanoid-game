@@ -13,14 +13,14 @@ namespace Garkanoid.PowerUps
         {
             base.Activate();
 
-            Level.Current.Paddle.Expand(_multiplyer);
+            Level.Current?.Paddle?.Expand(_multiplyer);
         }
 
         public override void Deactivate()
         {
             base.Deactivate();
 
-            Level.Current.Paddle.Schrink(_multiplyer);
+            Level.Current?.Paddle?.Shrink(_multiplyer);
         }
     }
 }

@@ -19,26 +19,10 @@ namespace GArkanoid.Entities
 		[Export] private  Sprite2D _sprite;
 		[Export] private CollisionShape2D _collisionShape;
 
-		private Ball _ball;
-		private float _widthMultiplyer = 1f; 
-		private float _initialWidthScale = 1f;
-
-		public float WidthMultiplyer
-		{
-			get => _widthMultiplyer;
-			set
-			{
-				_widthMultiplyer = value;
-				UpdateWidth();
-			}
-		}
-
 		[Export] public string ID {get; set;} = System.Guid.NewGuid().ToString();
 
         public override void _Ready()
         {
-            base._Ready(); 
-
 			if (_collisionShape == null)
 			{
 				_collisionShape = this.GetNode<CollisionShape2D>();
@@ -47,15 +31,6 @@ namespace GArkanoid.Entities
 			if(_sprite == null)
 			{
 				_sprite = this.GetNode<Sprite2D>();
-			}
-
-			if(_sprite != null){
-
-			_initialWidthScale = _sprite.Scale.X;
-			} 
-			else
-			{
-				GD.PushError("Sprite for the paddle is not set!");
 			}
 
         }
@@ -116,21 +91,17 @@ namespace GArkanoid.Entities
 			return true;         
         }
 
-		public void Expand(float multiplyer)
-		{
-			WidthMultiplyer *= multiplyer;
-		}
+		public void Expand(float multiplyer) => ScaleWidth(multiplyer);
+		public void Shrink(float multiplyer) => ScaleWidth(1f / multiplyer);
 
-		public void Schrink(float multiplyer)
+		private void ScaleWidth(float factor)
 		{
-			WidthMultiplyer *= 1 / multiplyer;
-		}
+			_sprite.Scale = new Vector2(_sprite.Scale.X * factor, _sprite.Scale.Y);
 
-		private void UpdateWidth()
-		{
-			float xScale = _initialWidthScale * WidthMultiplyer;
-			_sprite.Scale = new Vector2(xScale, _sprite.Scale.Y);
-			_collisionShape.Scale = new Vector2(WidthMultiplyer, 1); 
+			if (_collisionShape.Shape is CapsuleShape2D capsule)
+			{
+				capsule.Height *= factor;
+			}
 		}
 	}
 }

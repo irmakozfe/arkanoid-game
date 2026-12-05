@@ -4,5 +4,5 @@
 
 [node name="Block" unique_id=560840623 instance=ExtResource("1_bupmb")]
 modulate = Color(0.9824994, 0.92081463, 2.3102762e-06, 1)
-_guaranteedPowerUp = 6
-ID = "8bfd3095-da44-4080-a5d1-877813d0f858"
+_guaranteedPowerUp = 2
+ID = "2200c054-81c3-4976-a677-bd52ece7c395"

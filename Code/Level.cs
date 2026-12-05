@@ -5,6 +5,7 @@ using GArkanoid.Common;
 using GArkanoid.Systems;
 using Godot;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace GArkanoid.Entities{
 
@@ -172,6 +173,19 @@ public partial class Level : Node2D, ISaveable
 			if (powerUpToSpawn != PowerUpType.None)
 			{
 				PowerUpManager?.SpawnPowerUp(block.GlobalPosition, powerUpToSpawn);
+			}
+		}
+
+		public void ExplodeBlocks(Block centerBlock, float r)
+		{
+			foreach(Block block in _blocks.Values.ToList())
+			{
+				if (block == centerBlock || block.IsDestroyed) continue; 
+
+				if (block.GlobalPosition.DistanceTo(centerBlock.GlobalPosition) <= r)
+				{
+					block.Hit();
+				}			
 			}
 		}
 

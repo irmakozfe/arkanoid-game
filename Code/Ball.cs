@@ -15,8 +15,9 @@ namespace GArkanoid.Entities
 		[Export] private Vector2 _direction = new Vector2(1,-1);
 		[Export] private Paddle _paddle;
 		[Export] private Vector2 _offset = new Vector2(0, -42); // offset -> tried some numbers for the positioning 
-
+		[Export] private float _explosionRadius = 80f;
 		private bool _isLaunched = false; 
+		public bool IsExploadingBallActive {get;set;} = false;
 		private Vector2 _startDirection;
 		[Export] public string ID {get; set;} = System.Guid.NewGuid().ToString();
 
@@ -86,6 +87,11 @@ namespace GArkanoid.Entities
 						if (IsThroughBallActive)
 						{
 							doCollide =false;
+						}
+
+						if (IsExploadingBallActive)
+						{
+							Level.Current.ExplodeBlocks(block, _explosionRadius);
 						}
 					}
 

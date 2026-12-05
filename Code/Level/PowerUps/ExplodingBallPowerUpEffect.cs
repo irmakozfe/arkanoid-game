@@ -1,10 +1,14 @@
+using GArkanoid.Entities;
+using Godot;
+
 namespace Garkanoid.PowerUps
 {
+    [GlobalClass]
     public partial class ExplodingBallPowerUpEffect : PowerUpEffect
     {
         public override PowerUpType PowerUpType => PowerUpType.ExplodingBall;
 
-        ExplodingBallPowerUpEffect()
+        public ExplodingBallPowerUpEffect()
         {
             Duration = 5f;
         }
@@ -12,12 +16,16 @@ namespace Garkanoid.PowerUps
         public override void Activate()
         {
             base.Activate();
+            if (Level.Current?.Ball != null) Level.Current.Ball.IsExploadingBallActive= true;   
+
         }
 
 
         public override void Deactivate()
         {
             base.Deactivate();
+            if (Level.Current?.Ball != null) Level.Current.Ball.IsExploadingBallActive = false; 
+
         }
 
 

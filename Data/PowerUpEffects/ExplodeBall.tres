@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ExplodingBallPowerUpEffect" format=3 uid="uid://6ncrf1uo5e7g"]
+
+[ext_resource type="Script" uid="uid://fihl7evqq72u" path="res://Code/Level/PowerUps/ExplodingBallPowerUpEffect.cs" id="1_wfuuy"]
+
+[resource]
+script = ExtResource("1_wfuuy")
+metadata/_custom_type_script = "uid://fihl7evqq72u"

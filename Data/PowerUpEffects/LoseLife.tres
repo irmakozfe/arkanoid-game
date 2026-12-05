@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="LoseLifePowerUpEffect" format=3 uid="uid://qljft2ebcuae"]
+
+[ext_resource type="Script" uid="uid://dxyqyx2wb056l" path="res://Code/Level/PowerUps/LoseLifePowerUpEffect.cs" id="1_ew1km"]
+
+[resource]
+script = ExtResource("1_ew1km")
+metadata/_custom_type_script = "uid://dxyqyx2wb056l"

@@ -8,8 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://btsgi52lqi80h" path="res://Scene/Levels/PowerUps/BallSpeedIncrease.tscn" id="6_0shyh"]
 [ext_resource type="Resource" uid="uid://6bidoybbdpf4" path="res://Data/PowerUpEffects/ExtraLife.tres" id="6_utwdb"]
 [ext_resource type="Resource" uid="uid://di0gmdw568mhg" path="res://Data/PowerUpEffects/ExpandPaddle.tres" id="7_28cq7"]
+[ext_resource type="PackedScene" uid="uid://b4v042rwdqg0x" path="res://Scene/Levels/PowerUps/LoseLife.tscn" id="7_xwkdl"]
 [ext_resource type="Resource" uid="uid://cjh0mwkw8b4p1" path="res://Data/PowerUpEffects/ThroughBall.tres" id="8_0shyh"]
+[ext_resource type="PackedScene" uid="uid://cr1kx28yuhbhn" path="res://Scene/Levels/PowerUps/ExplodingBall.tscn" id="8_wv53w"]
 [ext_resource type="Resource" uid="uid://cbowbs4m7expd" path="res://Data/PowerUpEffects/BallSpeedIncrease.tres" id="10_0shyh"]
+[ext_resource type="Resource" uid="uid://qljft2ebcuae" path="res://Data/PowerUpEffects/LoseLife.tres" id="12_w0o7l"]
+[ext_resource type="Resource" uid="uid://6ncrf1uo5e7g" path="res://Data/PowerUpEffects/ExplodeBall.tres" id="14_guw4i"]
 
 [sub_resource type="Resource" id="Resource_0m1sv"]
 script = ExtResource("2_0m1sv")
@@ -35,7 +39,19 @@ PowerUpType = 4
 PowerUpScene = ExtResource("6_0shyh")
 metadata/_custom_type_script = "uid://2tud0h6exmcp"
 
+[sub_resource type="Resource" id="Resource_0shyh"]
+script = ExtResource("2_0m1sv")
+PowerUpType = 5
+PowerUpScene = ExtResource("7_xwkdl")
+metadata/_custom_type_script = "uid://2tud0h6exmcp"
+
+[sub_resource type="Resource" id="Resource_w0o7l"]
+script = ExtResource("2_0m1sv")
+PowerUpType = 6
+PowerUpScene = ExtResource("8_wv53w")
+metadata/_custom_type_script = "uid://2tud0h6exmcp"
+
 [node name="PowerUpManager" type="Node2D" unique_id=1947800842]
 script = ExtResource("1_lgg2h")
-_powerUpSceneMapping = Array[Object]([SubResource("Resource_0m1sv"), SubResource("Resource_fsvvk"), SubResource("Resource_8w06c"), SubResource("Resource_sh8me")])
-_powerUpEffects = Array[Resource]([ExtResource("6_utwdb"), ExtResource("7_28cq7"), ExtResource("8_0shyh"), ExtResource("10_0shyh")])
+_powerUpSceneMapping = Array[Object]([SubResource("Resource_0m1sv"), SubResource("Resource_fsvvk"), SubResource("Resource_8w06c"), SubResource("Resource_sh8me"), SubResource("Resource_0shyh"), SubResource("Resource_w0o7l")])
+_powerUpEffects = Array[Resource]([ExtResource("6_utwdb"), ExtResource("7_28cq7"), ExtResource("8_0shyh"), ExtResource("10_0shyh"), ExtResource("12_w0o7l"), ExtResource("14_guw4i")])

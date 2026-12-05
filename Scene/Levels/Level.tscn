@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://cr2fj3svu3o7o" path="res://Scene/Levels/PowerUps/ExpandPaddle.tscn" id="17_nbiqv"]
 [ext_resource type="PackedScene" uid="uid://qeopsmir668x" path="res://Scene/Levels/PowerUps/ThroughBall.tscn" id="18_foxcs"]
 [ext_resource type="PackedScene" uid="uid://btsgi52lqi80h" path="res://Scene/Levels/PowerUps/BallSpeedIncrease.tscn" id="19_1xmhr"]
+[ext_resource type="PackedScene" uid="uid://b4v042rwdqg0x" path="res://Scene/Levels/PowerUps/LoseLife.tscn" id="20_nbiqv"]
+[ext_resource type="PackedScene" uid="uid://cr1kx28yuhbhn" path="res://Scene/Levels/PowerUps/ExplodingBall.tscn" id="21_foxcs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_68yrv"]
 size = Vector2(32, 32.109592)
@@ -53,6 +55,18 @@ PowerUpType = 4
 PowerUpScene = ExtResource("19_1xmhr")
 metadata/_custom_type_script = "uid://2tud0h6exmcp"
 
+[sub_resource type="Resource" id="Resource_lsxi4"]
+script = ExtResource("16_dn0iw")
+PowerUpType = 5
+PowerUpScene = ExtResource("20_nbiqv")
+metadata/_custom_type_script = "uid://2tud0h6exmcp"
+
+[sub_resource type="Resource" id="Resource_0sukx"]
+script = ExtResource("16_dn0iw")
+PowerUpType = 6
+PowerUpScene = ExtResource("21_foxcs")
+metadata/_custom_type_script = "uid://2tud0h6exmcp"
+
 [node name="Level" type="Node2D" unique_id=662855955 node_paths=PackedStringArray("_paddle", "_ball")]
 script = ExtResource("1_88x46")
 _levelContents = [ExtResource("3_ym3b0"), ExtResource("3_qhil3")]
@@ -72,7 +86,7 @@ ID = "f27cdd3f-7c34-433a-8aeb-371bfa07574c"
 position = Vector2(528, 497.5)
 collision_layer = 2
 collision_mask = 4
-ID = "1b1a6b44-8aa7-470b-b6a0-ec33169172cc"
+ID = "f3720f0b-4073-40f2-8524-e35944a3b958"
 
 [node name="Bounds" type="Node2D" parent="." unique_id=924120084]
 
@@ -182,4 +196,4 @@ _effectMap = ExtResource("13_qhil3")
 metadata/_custom_type_script = "uid://no2e8u1qspon"
 
 [node name="PowerUpManager" parent="." unique_id=1947800842 instance=ExtResource("14_qhil3")]
-_powerUpSceneMapping = Array[Object]([SubResource("Resource_0m1sv"), SubResource("Resource_fsvvk"), SubResource("Resource_8w06c"), SubResource("Resource_qhil3")])
+_powerUpSceneMapping = Array[Object]([SubResource("Resource_0m1sv"), SubResource("Resource_fsvvk"), SubResource("Resource_8w06c"), SubResource("Resource_qhil3"), SubResource("Resource_lsxi4"), SubResource("Resource_0sukx")])

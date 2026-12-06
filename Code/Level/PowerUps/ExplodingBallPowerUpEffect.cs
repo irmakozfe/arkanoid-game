@@ -16,7 +16,9 @@ namespace Garkanoid.PowerUps
         public override void Activate()
         {
             base.Activate();
-            if (Level.Current?.Ball != null) Level.Current.Ball.IsExploadingBallActive= true;   
+            if (Level.Current?.Ball != null) Level.Current.Ball.IsExploadingBallActive= true;  
+            Level.Current.Ball.Modulate = new Color(1f, 0.4f, 0.2f);  
+ 
 
         }
 
@@ -25,6 +27,7 @@ namespace Garkanoid.PowerUps
         {
             base.Deactivate();
             if (Level.Current?.Ball != null) Level.Current.Ball.IsExploadingBallActive = false; 
+            Level.Current.Ball.Modulate = Colors.White;                // ← ekle
 
         }
 

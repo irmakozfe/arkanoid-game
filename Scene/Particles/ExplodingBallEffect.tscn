@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dxaw1milajxd2"]
+
+[ext_resource type="PackedScene" uid="uid://xxmtmha1rn5h" path="res://Scene/Particles/DeathEffect.tscn" id="1_n37xq"]
+
+[node name="GPUParticles2D" unique_id=389960619 instance=ExtResource("1_n37xq")]
+scale = Vector2(4, 4)
+amount = 24
+lifetime = 0.6

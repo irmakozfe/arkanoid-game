@@ -6,7 +6,8 @@ namespace Garkanoid.Effects
         None =0,
         Bounce, // collision with a wall or the paddle
         Hit, // collision with a block 
-        Death // destruction of the ball
+        Death, // destruction of the ball
+        ExplodeBall
         
     }
 

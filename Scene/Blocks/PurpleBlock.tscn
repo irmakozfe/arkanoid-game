@@ -4,5 +4,5 @@
 
 [node name="Block" unique_id=560840623 instance=ExtResource("1_nqclx")]
 modulate = Color(1, 0.5058824, 1, 1)
-_guaranteedPowerUp = 4
-ID = "eb910d6b-5ad1-43ef-bd97-889a0deb7290"
+_guaranteedPowerUp = 6
+ID = "51e2db7d-a61e-4431-8b76-1783e9c69457"

@@ -187,6 +187,7 @@ public partial class Level : Node2D, ISaveable
 					block.Hit();
 				}			
 			}
+			EffectPlayer.PlayEffect(EffectType.ExplodeBall, centerBlock.GlobalPosition); 
 		}
 
         private void CompleteLevel()

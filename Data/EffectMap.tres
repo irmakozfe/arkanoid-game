@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dw81aaxnu01wa" path="res://Code/Level/EffectSceneEntry.cs" id="2_lw5wv"]
 [ext_resource type="PackedScene" uid="uid://xxmtmha1rn5h" path="res://Scene/Particles/DeathEffect.tscn" id="3_53chk"]
 [ext_resource type="PackedScene" uid="uid://cih0iy576t7x6" path="res://Scene/Particles/ExplosionEffect.tscn" id="4_rqygw"]
+[ext_resource type="PackedScene" uid="uid://dxaw1milajxd2" path="res://Scene/Particles/ExplodingBallEffect.tscn" id="5_lw5wv"]
 
 [sub_resource type="Resource" id="Resource_synon"]
 script = ExtResource("2_lw5wv")
@@ -24,7 +25,13 @@ EffectType = 2
 EffectScene = ExtResource("4_rqygw")
 metadata/_custom_type_script = "uid://dw81aaxnu01wa"
 
+[sub_resource type="Resource" id="Resource_rokyu"]
+script = ExtResource("2_lw5wv")
+EffectType = 4
+EffectScene = ExtResource("5_lw5wv")
+metadata/_custom_type_script = "uid://dw81aaxnu01wa"
+
 [resource]
 script = ExtResource("1_3jgy6")
-_entries = Array[Object]([SubResource("Resource_synon"), SubResource("Resource_3hx46"), SubResource("Resource_87jhl")])
+_entries = Array[Object]([SubResource("Resource_synon"), SubResource("Resource_3hx46"), SubResource("Resource_87jhl"), SubResource("Resource_rokyu")])
 metadata/_custom_type_script = "uid://b87ktwrjxlo0u"
